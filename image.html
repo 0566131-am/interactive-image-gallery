@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Image Gallery</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      color: #333;
+      text-align: center;
+      min-height: 100vh;
+    }
+    h1 {
+      margin: 30px 0;
+      font-size: 2.5rem;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .thumbnail {
+      width: 100%;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .thumbnail:hover {
+      transform: scale(1.1) rotate(2deg);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      border: 3px solid #fff;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      padding-top: 80px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.9);
+      animation: fadeIn 0.4s;
+    }
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: zoomIn 0.4s;
+    }
+    .caption {
+      margin: 15px auto;
+      color: #f1f1f1;
+      font-size: 20px;
+      text-align: center;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    }
+    .close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      color: #fff;
+      font-size: 45px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .close:hover { color: #f1c40f; }
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      padding: 16px;
+      margin-top: -50px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 40px;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+      transition: 0.3s;
+    }
+    .next { right: 0; border-radius: 3px 0 0 3px; }
+    .prev:hover, .next:hover { color: #f1c40f; }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes zoomIn { from {transform:scale(0.7);} to {transform:scale(1);} }
+    @media(max-width:600px){
+      .caption { font-size:16px; }
+      .close { font-size:35px; }
+      .prev, .next { font-size:30px; padding:12px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Interactive Image Gallery</h1>
+
+  <div class="gallery">
+    <img src="cry.jpeg" alt="SAD VIRAT" class="thumbnail">
+    <img src="rcb.png" alt="RCB LOGO" class="thumbnail">
+    <img src="gang.png" alt="RCB TEAM" class="thumbnail">
+    <img src="patidar.jpeg" alt="THE CAPTAIN" class="thumbnail">
+    <img src="3mon.jpeg" alt="THREE MONKEY'S" class="thumbnail">
+<img src="cu.png" alt="VIRAT" class="thumbnail">
+<img src="HAPPY.PNG" alt="TEAM" class="thumbnail">
+<img src="CAP.jpeg" alt="THE MAN" class="thumbnail">
+
+  </div>
+
+  <div id="modal" class="modal">
+    <span id="closeBtn" class="close">&times;</span>
+    <img id="modalImg" class="modal-content" alt="Full Size Image">
+    <div id="caption" class="caption"></div>
+    <a class="prev">&#10094;</a>
+    <a class="next">&#10095;</a>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const caption = document.getElementById("caption");
+    const closeBtn = document.getElementById("closeBtn");
+    const thumbnails = document.querySelectorAll(".thumbnail");
+    const prev = document.querySelector(".prev");
+    const next = document.querySelector(".next");
+
+    let currentIndex = 0;
+
+    function openModal(index){
+      currentIndex = index;
+      modal.style.display = "block";
+      modalImg.src = thumbnails[index].src;
+      caption.textContent = thumbnails[index].alt;
+    }
+
+    thumbnails.forEach((img, index) => {
+      img.addEventListener("click", () => openModal(index));
+    });
+
+    closeBtn.addEventListener("click", () => { modal.style.display = "none"; });
+
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal) modal.style.display = "none";
+    });
+
+    prev.addEventListener("click", (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex - 1 + thumbnails.length) % thumbnails.length;
+      openModal(currentIndex);
+    });
+
+    next.addEventListener("click", (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex + 1) % thumbnails.length;
+      openModal(currentIndex);
+    });
+  </script>
+</body>
+</html>
